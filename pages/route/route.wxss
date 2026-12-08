@@ -1,0 +1,149 @@
+.page {
+    min-height: 100vh;
+    padding: 28rpx 24rpx 40rpx;
+    box-sizing: border-box;
+    background: #f5f7fa;
+}
+
+.summary-card {
+    padding: 30rpx 32rpx;
+    background: #ffffff;
+    border-radius: 24rpx;
+    box-shadow: 0 6rpx 20rpx rgba(31, 35, 41, 0.05);
+}
+
+.summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24rpx;
+}
+
+.summary-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.summary-badge {
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    background: #e8efff;
+    color: #1769e0;
+    font-size: 22rpx;
+}
+
+.route-line {
+    display: flex;
+    align-items: center;
+}
+
+.point-dot {
+    width: 24rpx;
+    height: 24rpx;
+    margin-right: 20rpx;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot-start {
+    background: #1769e0;
+    box-shadow: 0 0 0 6rpx rgba(23, 105, 224, 0.15);
+}
+
+.dot-end {
+    background: #e8590c;
+    box-shadow: 0 0 0 6rpx rgba(232, 89, 12, 0.15);
+}
+
+.point-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.point-label {
+    font-size: 22rpx;
+    color: #8a919a;
+}
+
+.point-name {
+    margin-top: 4rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.route-connector {
+    width: 2rpx;
+    height: 28rpx;
+    margin: 6rpx 0 6rpx 11rpx;
+    background: #dfe3e8;
+}
+
+.metrics {
+    display: flex;
+    align-items: center;
+    margin-top: 28rpx;
+    padding: 24rpx 0 4rpx;
+    border-top: 2rpx solid #f0f2f5;
+}
+
+.metric {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.metric-divider {
+    width: 2rpx;
+    height: 56rpx;
+    background: #f0f2f5;
+}
+
+.metric-value {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1769e0;
+}
+
+.metric-label {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #8a919a;
+}
+
+.mini-map-section {
+    margin-top: 24rpx;
+}
+
+.section-label {
+    display: block;
+    margin: 0 4rpx 14rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #646a73;
+}
+
+.map-card {
+    margin-top: 24rpx;
+    border-radius: 24rpx;
+    overflow: hidden;
+    box-shadow: 0 6rpx 20rpx rgba(31, 35, 41, 0.05);
+}
+
+.route-map {
+    width: 100%;
+    height: 720rpx;
+    display: block;
+}
+
+.map-note {
+    display: block;
+    margin-top: 20rpx;
+    padding: 0 12rpx;
+    font-size: 22rpx;
+    line-height: 1.6;
+    color: #a8b1c0;
+    text-align: center;
+}

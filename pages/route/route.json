@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "路线地图",
+  "usingComponents": {
+    "mini-map": "/components/mini-map/mini-map"
+  }
+}

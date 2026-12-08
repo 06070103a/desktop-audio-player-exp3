@@ -1,0 +1,54 @@
+<view class="page">
+    <view class="summary-card">
+        <view class="summary-head">
+            <text class="summary-title">路线概览</text>
+            <text class="summary-badge">模拟估算</text>
+        </view>
+        <view class="route-line">
+            <view class="point-dot dot-start"></view>
+            <view class="point-info">
+                <text class="point-label">取件点</text>
+                <text class="point-name">{{from}}</text>
+            </view>
+        </view>
+        <view class="route-connector"></view>
+        <view class="route-line">
+            <view class="point-dot dot-end"></view>
+            <view class="point-info">
+                <text class="point-label">送达点</text>
+                <text class="point-name">{{to}}</text>
+            </view>
+        </view>
+        <view class="metrics">
+            <view class="metric">
+                <text class="metric-value">{{distanceText}}</text>
+                <text class="metric-label">送达距离</text>
+            </view>
+            <view class="metric-divider"></view>
+            <view class="metric">
+                <text class="metric-value">{{etaText}}</text>
+                <text class="metric-label">预计送达</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="mini-map-section">
+        <text class="section-label">路线示意</text>
+        <mini-map from="{{from}}" to="{{to}}" aspect="{{0.75}}" />
+    </view>
+
+    <view class="map-card">
+        <map
+            class="route-map"
+            latitude="{{centerLat}}"
+            longitude="{{centerLng}}"
+            scale="{{scale}}"
+            markers="{{markers}}"
+            polyline="{{polyline}}"
+            include-points="{{includePoints}}"
+            show-location="{{false}}"
+        ></map>
+    </view>
+
+    <text class="map-note">距离为直线距离按绕路系数估算，时间为骑行估算，仅供课堂演示参考</text>
+</view>

@@ -1,0 +1,23 @@
+<view class="mini-map">
+    <view class="map-grid"></view>
+
+    <view
+        class="map-line"
+        style="left:{{lineLeft}}%;top:{{lineTop}}%;width:{{lineWidth}}%;transform:rotate({{lineAngle}}deg);"
+    ></view>
+
+    <view class="map-point point-start" style="left:{{startX}}%;top:{{startY}}%;">
+        <text class="point-dot">起</text>
+        <text class="point-label">{{startLabel}}</text>
+    </view>
+
+    <view class="map-point point-end" style="left:{{endX}}%;top:{{endY}}%;">
+        <text class="point-dot">送</text>
+        <text class="point-label">{{endLabel}}</text>
+    </view>
+
+    <view class="map-info">
+        <text class="info-distance">{{distanceText}}</text>
+        <text class="info-eta">骑行 {{etaText}}</text>
+    </view>
+</view>

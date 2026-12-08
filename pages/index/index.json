@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "跑腿大厅",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel",
+    "mini-map": "/components/mini-map/mini-map"
+  }
+}

@@ -1,0 +1,285 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 32rpx 24rpx 48rpx;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    padding: 36rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #1769e0, #4a90e2);
+}
+
+.avatar {
+    display: flex;
+    width: 112rpx;
+    height: 112rpx;
+    align-items: center;
+    justify-content: center;
+    border: 4rpx solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 44rpx;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    margin-left: 24rpx;
+    flex-direction: column;
+}
+
+.nickname {
+    color: #ffffff;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.profile-desc {
+    margin-top: 8rpx;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 25rpx;
+}
+
+.stats-card {
+    display: flex;
+    margin-top: 20rpx;
+    padding: 32rpx 0;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.stat-item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #1769e0;
+}
+
+.stat-label {
+    margin-top: 6rpx;
+    color: #8a919a;
+    font-size: 24rpx;
+}
+
+.state-card {
+    display: flex;
+    min-height: 400rpx;
+    margin-top: 24rpx;
+    padding: 36rpx;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 24rpx;
+    background: #ffffff;
+    text-align: center;
+}
+
+.spinner {
+    width: 44rpx;
+    height: 44rpx;
+    border: 6rpx solid #dbe8fb;
+    border-top-color: #1769e0;
+    border-radius: 50%;
+}
+
+.state-icon {
+    color: #1769e0;
+    font-size: 64rpx;
+    font-weight: 700;
+}
+
+.state-title {
+    margin-top: 20rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+}
+
+.primary-button {
+    margin-top: 28rpx;
+    background: #1769e0;
+    color: #ffffff;
+    font-size: 28rpx;
+}
+
+.section {
+    margin-top: 32rpx;
+}
+
+.section-head {
+    display: flex;
+    margin-bottom: 16rpx;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8rpx;
+}
+
+.section-title {
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.section-count {
+    color: #8a919a;
+    font-size: 24rpx;
+}
+
+.empty-inline {
+    padding: 48rpx 0;
+    border-radius: 20rpx;
+    background: #ffffff;
+    text-align: center;
+}
+
+.empty-inline-text {
+    color: #8a919a;
+    font-size: 26rpx;
+}
+
+.task-card {
+    box-sizing: border-box;
+    margin-bottom: 16rpx;
+    padding: 24rpx 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.task-head,
+.task-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.task-title-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.task-icon {
+    margin-right: 12rpx;
+    font-size: 36rpx;
+}
+
+.task-title {
+    font-size: 29rpx;
+    font-weight: 600;
+}
+
+.status-tag {
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    font-size: 22rpx;
+}
+
+.status-open {
+    background: #eaf2ff;
+    color: #1769e0;
+}
+
+.status-doing {
+    background: #fff4e5;
+    color: #d97706;
+}
+
+.status-done {
+    background: #e9f7ef;
+    color: #128a4a;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+    font-size: 25rpx;
+}
+
+.route-point {
+    color: #1f2329;
+}
+
+.route-arrow {
+    margin: 0 14rpx;
+    color: #8a919a;
+}
+
+.task-foot {
+    margin-top: 18rpx;
+    padding-top: 18rpx;
+    border-top: 2rpx solid #f0f1f2;
+}
+
+.reward-value {
+    color: #e8590c;
+    font-size: 28rpx;
+    font-weight: 700;
+}
+
+.action-button {
+    margin: 0;
+    font-size: 25rpx;
+    line-height: 2.2;
+}
+
+.action-delete {
+    background: #fff1f0;
+    color: #cf1322;
+}
+
+.action-finish {
+    background: #1769e0;
+    color: #ffffff;
+}
+
+.action-group {
+    display: flex;
+    gap: 12rpx;
+}
+
+.action-giveup {
+    background: #f5f5f5;
+    color: #6b7280;
+}
+
+.taker-hint,
+.done-hint {
+    color: #8a919a;
+    font-size: 24rpx;
+}
+
+.auth-loading {
+    display: flex;
+    min-height: 70vh;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    color: #8a919a;
+    font-size: 26rpx;
+}
+
+.auth-loading .spinner {
+    margin-bottom: 24rpx;
+}
+
+.auth-shell {
+    margin-top: 40rpx;
+}
+
+.profile-signout {
+    margin-left: auto;
+    padding: 10rpx 20rpx;
+    border: 2rpx solid rgba(255, 255, 255, 0.6);
+    border-radius: 999rpx;
+    color: #ffffff;
+    font-size: 24rpx;
+}

@@ -1,0 +1,23 @@
+<view class="login">
+    <view class="login-head">
+        <view class="login-logo">微</view>
+        <view class="login-head-text">
+            <text class="login-title">微信授权登录</text>
+            <text class="login-desc">课堂演示用模拟授权，无需手机号或验证码</text>
+        </view>
+    </view>
+
+    <input
+        class="login-input"
+        placeholder="填个昵称（可留空，默认校园同学）"
+        placeholder-class="login-placeholder"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+        bindconfirm="handleLogin"
+        maxlength="16"
+    />
+
+    <button class="login-button" bindtap="handleLogin">授权登录</button>
+
+    <text class="login-note">点击即表示以该身份进入小程序，身份仅保存在本机</text>
+</view>

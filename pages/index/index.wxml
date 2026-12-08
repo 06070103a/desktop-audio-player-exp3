@@ -1,0 +1,114 @@
+<view class="page">
+    <view class="auth-loading" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text>正在检查登录状态…</text>
+    </view>
+
+    <view class="auth-shell" wx:elif="{{authState === 'signed-out'}}">
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+    <view class="hero">
+        <view class="hero-top">
+            <text class="hero-title">校园跑腿</text>
+            <text class="hero-badge">{{openCount}} 个待接单</text>
+        </view>
+        <text class="hero-subtitle">顺手帮个忙，校园生活更轻松</text>
+    </view>
+
+    <view class="filter-bar">
+        <view
+            class="filter-item {{filter === item.key ? 'filter-item-active' : ''}}"
+            wx:for="{{filters}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="handleFilter"
+        >{{item.label}}</view>
+    </view>
+
+    <view class="state-card" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="state-card" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">○</text>
+        <text class="state-title">暂无跑腿任务</text>
+        <text class="state-description">去「发布跑腿」下第一单吧</text>
+    </view>
+
+    <view class="state-card" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">加载失败</text>
+        <button class="primary-button" bindtap="handleRetry">重新加载</button>
+    </view>
+
+    <view class="task-list" wx:elif="{{visibleTasks.length === 0}}">
+        <view class="empty-filter">
+            <text class="empty-filter-text">该状态下暂无任务</text>
+        </view>
+    </view>
+
+    <view class="task-list" wx:else>
+        <view class="task-card" wx:for="{{visibleTasks}}" wx:key="id">
+            <view class="task-head">
+                <view class="task-title-wrap">
+                    <text class="task-icon">{{item.icon}}</text>
+                    <text class="task-title">{{item.title}}</text>
+                </view>
+                <text class="status-tag status-{{item.status}}">{{item.statusLabel}}</text>
+            </view>
+
+            <view class="route">
+                <text class="route-point">{{item.from || '待定地点'}}</text>
+                <text class="route-arrow">→</text>
+                <text class="route-point">{{item.to || '待定地点'}}</text>
+            </view>
+
+            <view class="eta-bar">
+                <text class="eta-item">📍 {{item.distanceText}}</text>
+                <text class="eta-divider">·</text>
+                <text class="eta-item">🕐 骑行 {{item.etaText}}送达</text>
+                <text class="route-link" data-id="{{item.id}}" bindtap="handleViewRoute">看地图 ›</text>
+            </view>
+
+            <view class="mini-map-wrap" data-id="{{item.id}}" bindtap="handleViewRoute">
+                <mini-map from="{{item.from}}" to="{{item.to}}" aspect="{{0.55}}" />
+            </view>
+
+            <view class="task-meta">
+                <text class="meta-item">{{item.type}}</text>
+                <text class="meta-divider">·</text>
+                <text class="meta-item">{{item.publisher}} 发布</text>
+                <text class="meta-divider">·</text>
+                <text class="meta-item">{{item.timeText}}</text>
+            </view>
+
+            <view class="task-note" wx:if="{{item.note !== ''}}">{{item.note}}</view>
+
+            <view class="task-foot">
+                <view class="reward">
+                    <text class="reward-label">酬劳</text>
+                    <text class="reward-value">{{item.reward || '面议'}}</text>
+                </view>
+                <button
+                    class="take-button"
+                    size="mini"
+                    wx:if="{{item.status === 'open' && item.publisher !== '我'}}"
+                    data-id="{{item.id}}"
+                    bindtap="handleTake"
+                >接单</button>
+                <text class="mine-tag" wx:elif="{{item.status === 'open' && item.publisher === '我'}}">我发布的</text>
+                <text class="mine-tag" wx:elif="{{item.status === 'doing' && item.taker === '我'}}">我接的单</text>
+                <text class="mine-tag" wx:else>{{item.taker ? item.taker + ' 接单' : ''}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="signout-wrap" wx:if="{{authState === 'signed-in'}}">
+        <text class="signout-text">{{userName}}</text>
+        <text class="signout-button" bindtap="handleSignOut">退出登录</text>
+    </view>
+    </block>
+</view>

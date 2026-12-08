@@ -1,0 +1,126 @@
+<view class="page">
+    <view class="auth-loading" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text>正在检查登录状态…</text>
+    </view>
+
+    <view class="auth-shell" wx:elif="{{authState === 'signed-out'}}">
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+    <view class="profile-card">
+        <view class="avatar">{{userName ? userName[0] : '我'}}</view>
+        <view class="profile-info">
+            <text class="nickname">{{userName || '校园同学'}}</text>
+            <text class="profile-desc">互帮互助，跑腿无忧</text>
+        </view>
+        <text class="profile-signout" bindtap="handleSignOut">退出</text>
+    </view>
+
+    <view class="stats-card">
+        <view class="stat-item">
+            <text class="stat-number">{{stats.published}}</text>
+            <text class="stat-label">我发布的</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-number">{{stats.taken}}</text>
+            <text class="stat-label">我接的</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-number">{{stats.finished}}</text>
+            <text class="stat-label">已完成</text>
+        </view>
+    </view>
+
+    <view class="state-card" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载</text>
+    </view>
+
+    <view class="state-card" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">加载失败</text>
+        <button class="primary-button" bindtap="handleRetry">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <view class="section">
+            <view class="section-head">
+                <text class="section-title">我发布的</text>
+                <text class="section-count">{{published.length}} 条</text>
+            </view>
+            <view class="empty-inline" wx:if="{{published.length === 0}}">
+                <text class="empty-inline-text">还没有发布过任务</text>
+            </view>
+            <view class="task-card" wx:for="{{published}}" wx:key="id">
+                <view class="task-head">
+                    <view class="task-title-wrap">
+                        <text class="task-icon">{{item.icon}}</text>
+                        <text class="task-title">{{item.title}}</text>
+                    </view>
+                    <text class="status-tag status-{{item.status}}">{{item.statusLabel}}</text>
+                </view>
+                <view class="route">
+                    <text class="route-point">{{item.from || '待定地点'}}</text>
+                    <text class="route-arrow">→</text>
+                    <text class="route-point">{{item.to || '待定地点'}}</text>
+                </view>
+                <view class="task-foot">
+                    <text class="reward-value">{{item.reward || '面议'}}</text>
+                    <button
+                        class="action-button action-delete"
+                        size="mini"
+                        wx:if="{{item.status === 'open'}}"
+                        data-id="{{item.id}}"
+                        bindtap="handleRemove"
+                    >删除</button>
+                    <text class="taker-hint" wx:elif="{{item.taker !== ''}}">{{item.taker}} 接单中</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="section">
+            <view class="section-head">
+                <text class="section-title">我接的</text>
+                <text class="section-count">{{taken.length}} 条</text>
+            </view>
+            <view class="empty-inline" wx:if="{{taken.length === 0}}">
+                <text class="empty-inline-text">还没接过单，去大厅看看</text>
+            </view>
+            <view class="task-card" wx:for="{{taken}}" wx:key="id">
+                <view class="task-head">
+                    <view class="task-title-wrap">
+                        <text class="task-icon">{{item.icon}}</text>
+                        <text class="task-title">{{item.title}}</text>
+                    </view>
+                    <text class="status-tag status-{{item.status}}">{{item.statusLabel}}</text>
+                </view>
+                <view class="route">
+                    <text class="route-point">{{item.from || '待定地点'}}</text>
+                    <text class="route-arrow">→</text>
+                    <text class="route-point">{{item.to || '待定地点'}}</text>
+                </view>
+                <view class="task-foot">
+                    <text class="reward-value">{{item.reward || '面议'}}</text>
+                    <view class="action-group" wx:if="{{item.status === 'doing'}}">
+                        <button
+                            class="action-button action-giveup"
+                            size="mini"
+                            data-id="{{item.id}}"
+                            bindtap="handleGiveUp"
+                        >放弃</button>
+                        <button
+                            class="action-button action-finish"
+                            size="mini"
+                            data-id="{{item.id}}"
+                            bindtap="handleFinish"
+                        >标记完成</button>
+                    </view>
+                    <text class="done-hint" wx:else>已完成任务 🎉</text>
+                </view>
+            </view>
+        </view>
+    </block>
+    </block>
+</view>
