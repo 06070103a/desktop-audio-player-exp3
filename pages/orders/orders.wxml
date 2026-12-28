@@ -1,0 +1,68 @@
+<view class="page">
+    <view class="auth-loading" wx:if="{{authState === 'checking'}}">
+        <view class="spinner"></view>
+        <text>正在检查登录状态…</text>
+    </view>
+
+    <view class="auth-shell" wx:elif="{{authState === 'signed-out'}}">
+        <login-panel bind:signedin="onSignedIn" />
+    </view>
+
+    <block wx:else>
+    <view class="hero">
+        <text class="hero-title">我的订单</text>
+        <text class="hero-subtitle">{{userName}}，所有跑腿需求与状态都在这里</text>
+    </view>
+
+    <view class="role-bar">
+        <view
+            class="role-item {{role === item.key ? 'role-item-active' : ''}}"
+            wx:for="{{roles}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="handleRoleChange"
+        >{{item.label}}</view>
+    </view>
+
+    <view class="filter-bar">
+        <view
+            class="filter-item {{status === item.key ? 'filter-item-active' : ''}}"
+            wx:for="{{statusFilters}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="handleStatusChange"
+        >{{item.label}}</view>
+    </view>
+
+    <empty-state
+        wx:if="{{viewState === 'loading' || viewState === 'empty' || viewState === 'error'}}"
+        state="{{viewState}}"
+        title="{{viewState === 'loading' ? '正在加载' : (viewState === 'error' ? '加载失败' : '暂无订单')}}"
+        description="{{viewState === 'empty' ? '切换筛选条件，或去首页发布一笔跑腿' : ''}}"
+        icon="{{viewState === 'error' ? '!' : '○'}}"
+        bind:retry="handleRetry"
+    />
+
+    <view class="order-list" wx:else>
+        <order-card
+            wx:for="{{orders}}"
+            wx:key="id"
+            task="{{item}}"
+            mode="orders"
+            bind:take="handleTake"
+            bind:detail="handleDetail"
+            bind:route="handleRoute"
+            bind:cancel="handleCancel"
+            bind:remove="handleRemove"
+            bind:finish="handleFinish"
+            bind:giveup="handleGiveUp"
+            bind:rate="handleRate"
+        />
+        <view class="load-more" wx:if="{{hasMore}}">
+            <text wx:if="{{loadingMore}}">正在加载更多…</text>
+            <text wx:else>上拉加载更多</text>
+        </view>
+        <view class="load-more" wx:else>已加载全部订单</view>
+    </view>
+    </block>
+</view>

@@ -1,8 +1,10 @@
 {
-  "navigationBarTitleText": "跑腿大厅",
+  "navigationBarTitleText": "首页",
   "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
   "usingComponents": {
     "login-panel": "/components/login-panel/login-panel",
-    "mini-map": "/components/mini-map/mini-map"
+    "order-card": "/components/order-card/order-card",
+    "empty-state": "/components/empty-state/empty-state"
   }
 }

@@ -1,0 +1,130 @@
+<view class="page">
+    <empty-state
+        wx:if="{{viewState !== 'ready'}}"
+        state="{{viewState === 'loading' ? 'loading' : 'error'}}"
+        title="{{viewState === 'loading' ? '正在加载订单' : '订单加载失败'}}"
+        description="{{viewState === 'loading' ? '' : '任务可能已被删除'}}"
+        icon="!"
+        bind:retry="handleRetry"
+    />
+
+    <block wx:else>
+    <view class="head-card">
+        <view class="head-top">
+            <view class="title-wrap">
+                <text class="task-icon">{{task.icon}}</text>
+                <text class="task-title">{{task.title}}</text>
+            </view>
+            <text class="status-tag status-{{task.status}}">{{task.statusLabel}}</text>
+        </view>
+        <text class="sub-line">{{task.type}} · {{task.publisher}} 发布 · 编号 {{task.id}}</text>
+    </view>
+
+    <view class="info-card">
+        <view class="info-row">
+            <text class="info-label">取件地点</text>
+            <text class="info-value">{{task.from || '待定'}}</text>
+        </view>
+        <view class="info-row">
+            <text class="info-label">送达地点</text>
+            <text class="info-value">{{task.to || '待定'}}</text>
+        </view>
+        <view class="info-row">
+            <text class="info-label">距离估算</text>
+            <text class="info-value">{{task.distanceText}} · 骑行 {{task.etaText}}</text>
+        </view>
+        <view class="info-row">
+            <text class="info-label">酬劳</text>
+            <text class="info-value reward">{{task.reward ? task.reward + ' 元' : '面议'}}</text>
+        </view>
+        <view class="info-row">
+            <text class="info-label">联系方式</text>
+            <text class="info-value">{{task.contact || '未填写'}}</text>
+        </view>
+        <view class="info-row">
+            <text class="info-label">接单人</text>
+            <text class="info-value">{{task.taker || '暂无'}}</text>
+        </view>
+        <view class="info-row" wx:if="{{task.note !== ''}}">
+            <text class="info-label">备注</text>
+            <text class="info-value">{{task.note}}</text>
+        </view>
+        <view class="route-button" bindtap="handleViewRoute">查看路线地图 ›</view>
+    </view>
+
+    <view class="card" wx:if="{{task.images.length > 0}}">
+        <text class="card-title">任务图片</text>
+        <view class="image-row">
+            <image class="thumb" wx:for="{{task.images}}" wx:for-item="img" wx:key="fileId" src="{{img.url}}" mode="aspectFill" />
+        </view>
+    </view>
+
+    <view class="card">
+        <text class="card-title">状态时间线</text>
+        <view class="timeline">
+            <view class="timeline-item" wx:for="{{task.timeline}}" wx:key="index">
+                <view class="timeline-dot"></view>
+                <view class="timeline-body">
+                    <text class="timeline-label">{{item.label}}</text>
+                    <text class="timeline-time">{{item.timeText}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="card" wx:if="{{task.status === 'COMPLETED'}}">
+        <text class="card-title">订单评价</text>
+        <block wx:if="{{task.rating > 0 && !showRateForm}}">
+            <text class="rating-display">评分 {{task.rating}} / 5</text>
+            <text class="comment-display" wx:if="{{task.comment !== ''}}">{{task.comment}}</text>
+        </block>
+        <block wx:if="{{showRateForm}}">
+            <view class="rating-picker">
+                <text
+                    class="star {{rating >= item ? 'star-active' : ''}}"
+                    wx:for="{{ratings}}"
+                    wx:key="*this"
+                    data-value="{{item}}"
+                    bindtap="handleRatingChange"
+                >★</text>
+            </view>
+            <textarea class="comment-input" placeholder="说说这次跑腿体验（选填）" value="{{comment}}" bindinput="handleCommentInput" maxlength="200" />
+            <button class="action-primary full" bindtap="handleSubmitRate" loading="{{submitting}}" disabled="{{submitting}}">提交评价</button>
+        </block>
+    </view>
+
+    <view class="action-bar">
+        <button
+            class="action-primary"
+            wx:if="{{task.status === 'PENDING' && !isPublisher}}"
+            bindtap="handleTake"
+        >立即接单</button>
+        <button
+            class="action-ghost"
+            wx:if="{{task.status === 'PENDING' && isPublisher}}"
+            bindtap="handleCancel"
+        >取消订单</button>
+        <button
+            class="action-ghost"
+            wx:if="{{task.status === 'PENDING' && isPublisher}}"
+            bindtap="handleRemove"
+        >删除</button>
+        <button
+            class="action-ghost"
+            wx:if="{{task.status === 'ONGOING' && isTaker}}"
+            bindtap="handleGiveUp"
+        >放弃接单</button>
+        <button
+            class="action-primary"
+            wx:if="{{task.status === 'ONGOING' && isTaker}}"
+            bindtap="handleFinish"
+        >标记完成</button>
+        <button
+            class="action-primary"
+            wx:if="{{task.status === 'COMPLETED' && (isPublisher || isTaker)}}"
+            bindtap="handleOpenRate"
+        >{{task.rating > 0 ? '修改评价' : '评价订单'}}</button>
+        <text class="readonly-hint" wx:if="{{task.status === 'CANCELLED' || (task.status === 'COMPLETED' && !isPublisher && !isTaker)}}">仅查看</text>
+    </view>
+    </block>
+</view>

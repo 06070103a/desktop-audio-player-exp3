@@ -18,10 +18,15 @@ Component({
         handleLogin() {
             const name = (this.data.nickname || '').trim() || DEFAULT_NAME;
             const user = { id: 'demo-user', name: name };
-            try {
-                wx.setStorageSync(USER_KEY, user);
-            } catch (error) {
-                // 存储不可用时仍允许本次会话进入
+            const app = getApp();
+            if (app && typeof app.login === 'function') {
+                app.login(user);
+            } else {
+                try {
+                    wx.setStorageSync(USER_KEY, user);
+                } catch (error) {
+                    // 存储不可用时仍允许本次会话进入
+                }
             }
             this.triggerEvent('signedin', user);
         },

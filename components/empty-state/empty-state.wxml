@@ -1,0 +1,7 @@
+<view class="state-card">
+    <view class="spinner" wx:if="{{state === 'loading'}}"></view>
+    <text class="state-icon" wx:else>{{icon}}</text>
+    <text class="state-title">{{title}}</text>
+    <text class="state-description" wx:if="{{description !== ''}}">{{description}}</text>
+    <button class="primary-button" wx:if="{{state === 'error'}}" bindtap="onRetry">重新加载</button>
+</view>

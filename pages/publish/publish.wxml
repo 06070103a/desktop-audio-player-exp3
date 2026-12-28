@@ -13,12 +13,14 @@
         <text class="eyebrow">PUBLISH TASK</text>
         <text class="title">发布跑腿</text>
         <text class="subtitle">填写需求，等待热心的同学接单</text>
+        <text class="draft-hint" wx:if="{{draftSaved}}">已自动保存草稿，断网或退出不会丢失</text>
     </view>
 
     <view class="form-card">
         <view class="error-banner" wx:if="{{formError !== ''}}">
-            <text class="error-title">请先修正以下问题</text>
+            <text class="error-title">提交未完成</text>
             <text class="error-message">{{formError}}</text>
+            <text class="retry-link" wx:if="{{errorRetryable}}" bindtap="handleRetrySubmit">点击重试 →</text>
         </view>
 
         <view class="field-card {{fieldErrors.title !== '' ? 'field-card-error' : ''}}">
@@ -68,9 +70,30 @@
             <text class="field-error" wx:if="{{fieldErrors.to !== ''}}">{{fieldErrors.to}}</text>
         </view>
 
+        <view class="field-card {{fieldErrors.reward !== '' ? 'field-card-error' : ''}}">
+            <text class="field-label">酬劳（元）<text class="required">*</text></text>
+            <input class="field-input" type="digit" placeholder="请输入大于 0 的数值" value="{{reward}}" data-field="reward" bindinput="handleInput" maxlength="10" />
+            <text class="field-error" wx:if="{{fieldErrors.reward !== ''}}">{{fieldErrors.reward}}</text>
+        </view>
+
+        <view class="field-card {{fieldErrors.contact !== '' ? 'field-card-error' : ''}}">
+            <text class="field-label">联系方式 <text class="required">*</text></text>
+            <input class="field-input" type="number" placeholder="手机号或微信号" value="{{contact}}" data-field="contact" bindinput="handleInput" maxlength="30" />
+            <text class="field-error" wx:if="{{fieldErrors.contact !== ''}}">{{fieldErrors.contact}}</text>
+        </view>
+
         <view class="field-card">
-            <text class="field-label">酬劳</text>
-            <input class="field-input" placeholder="例如：2 元 / 请喝奶茶（可留空面议）" value="{{reward}}" data-field="reward" bindinput="handleInput" maxlength="40" />
+            <text class="field-label">图片（选填，最多 {{3 - images.length}} 张）</text>
+            <view class="image-grid">
+                <view class="image-cell" wx:for="{{images}}" wx:key="fileId">
+                    <image class="image-preview" src="{{item.url}}" mode="aspectFill" />
+                    <text class="image-remove" data-index="{{index}}" bindtap="handleRemoveImage">×</text>
+                </view>
+                <view class="image-add" wx:if="{{images.length < 3}}" bindtap="handleChooseImage">
+                    <text class="image-add-icon">＋</text>
+                    <text class="image-add-label">{{uploading ? '上传中…' : '选图上传'}}</text>
+                </view>
+            </view>
         </view>
 
         <view class="field-card">
@@ -78,7 +101,7 @@
             <textarea class="field-textarea" placeholder="可选，补充说明" value="{{note}}" data-field="note" bindinput="handleInput" maxlength="200" />
         </view>
 
-        <button class="submit-button" bindtap="handleSubmit" loading="{{submitting}}" disabled="{{submitting}}">发布任务</button>
+        <button class="submit-button" bindtap="handleSubmit" loading="{{submitting}}" disabled="{{submitting || uploading}}">发布任务</button>
     </view>
     </block>
 </view>

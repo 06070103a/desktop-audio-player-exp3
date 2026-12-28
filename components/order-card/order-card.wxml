@@ -1,0 +1,103 @@
+<view class="task-card" bindtap="onDetail">
+    <view class="task-head">
+        <view class="task-title-wrap">
+            <text class="task-icon">{{task.icon}}</text>
+            <text class="task-title">{{task.title}}</text>
+        </view>
+        <text class="status-tag status-{{task.status}}">{{task.statusLabel}}</text>
+    </view>
+
+    <view class="route">
+        <text class="route-point">{{task.from || '待定地点'}}</text>
+        <text class="route-arrow">→</text>
+        <text class="route-point">{{task.to || '待定地点'}}</text>
+    </view>
+
+    <view class="eta-bar">
+        <text class="eta-item">📍 {{task.distanceText}}</text>
+        <text class="eta-divider">·</text>
+        <text class="eta-item">🕐 骑行 {{task.etaText}}送达</text>
+        <text class="route-link" catchtap="onRoute">看地图 ›</text>
+    </view>
+
+    <view class="mini-map-wrap" catchtap="onRoute">
+        <mini-map from="{{task.from}}" to="{{task.to}}" aspect="{{0.55}}" />
+    </view>
+
+    <view class="task-meta">
+        <text class="meta-item">{{task.type}}</text>
+        <text class="meta-divider">·</text>
+        <text class="meta-item">{{task.publisher}} 发布</text>
+        <text class="meta-divider">·</text>
+        <text class="meta-item">{{task.timeText}}</text>
+    </view>
+
+    <view class="task-note" wx:if="{{task.note !== ''}}">{{task.note}}</view>
+
+    <view class="image-row" wx:if="{{task.images.length > 0}}">
+        <image
+            class="thumb"
+            wx:for="{{task.images}}"
+            wx:for-item="img"
+            wx:key="fileId"
+            src="{{img.url}}"
+            mode="aspectFill"
+        />
+    </view>
+
+    <view class="rating-row" wx:if="{{task.rating > 0}}">
+        <text class="rating-stars">评分 {{task.rating}} / 5</text>
+        <text class="rating-comment" wx:if="{{task.comment !== ''}}">{{task.comment}}</text>
+    </view>
+
+    <view class="task-foot" catchtap="noop">
+        <view class="reward">
+            <text class="reward-label">酬劳</text>
+            <text class="reward-value">{{task.reward ? task.reward + ' 元' : '面议'}}</text>
+        </view>
+
+        <view class="action-group">
+            <button
+                class="action-button action-primary"
+                size="mini"
+                wx:if="{{mode === 'hall' && task.status === 'PENDING' && task.publisher !== '我'}}"
+                loading="{{busy}}"
+                disabled="{{busy}}"
+                catchtap="onTake"
+            >接单</button>
+            <button
+                class="action-button action-ghost"
+                size="mini"
+                wx:if="{{mode !== 'hall' && task.status === 'PENDING' && task.publisher === '我'}}"
+                catchtap="onCancel"
+            >取消</button>
+            <button
+                class="action-button action-ghost"
+                size="mini"
+                wx:if="{{mode !== 'hall' && task.status === 'PENDING' && task.publisher === '我'}}"
+                catchtap="onRemove"
+            >删除</button>
+            <button
+                class="action-button action-ghost"
+                size="mini"
+                wx:if="{{mode !== 'hall' && task.status === 'ONGOING' && task.taker === '我'}}"
+                catchtap="onGiveUp"
+            >放弃</button>
+            <button
+                class="action-button action-primary"
+                size="mini"
+                wx:if="{{mode !== 'hall' && task.status === 'ONGOING' && task.taker === '我'}}"
+                catchtap="onFinish"
+            >标记完成</button>
+            <button
+                class="action-button action-ghost"
+                size="mini"
+                wx:if="{{mode !== 'hall' && task.status === 'COMPLETED'}}"
+                catchtap="onRate"
+            >{{task.rating > 0 ? '修改评价' : '评价'}}</button>
+            <text class="mine-tag" wx:if="{{mode === 'hall' && task.status === 'PENDING' && task.publisher === '我'}}">我发布的</text>
+            <text class="mine-tag" wx:elif="{{mode === 'hall' && task.status === 'ONGOING' && task.taker === '我'}}">我接的单</text>
+            <text class="detail-link" wx:else>详情 ›</text>
+        </view>
+    </view>
+</view>

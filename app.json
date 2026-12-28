@@ -1,8 +1,10 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/publish/publish",
+    "pages/orders/orders",
     "pages/mine/mine",
+    "pages/publish/publish",
+    "pages/order-detail/order-detail",
     "pages/route/route"
   ],
   "window": {
@@ -20,15 +22,21 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "跑腿大厅"
+        "text": "首页",
+        "iconPath": "assets/tabs/home-normal.png",
+        "selectedIconPath": "assets/tabs/home-active.png"
       },
       {
-        "pagePath": "pages/publish/publish",
-        "text": "发布跑腿"
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "assets/tabs/orders-normal.png",
+        "selectedIconPath": "assets/tabs/orders-active.png"
       },
       {
         "pagePath": "pages/mine/mine",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tabs/mine-normal.png",
+        "selectedIconPath": "assets/tabs/mine-active.png"
       }
     ]
   },

@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mini-map": "/components/mini-map/mini-map"
+  }
+}

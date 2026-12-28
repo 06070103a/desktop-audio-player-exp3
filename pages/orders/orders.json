@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "订单",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel",
+    "order-card": "/components/order-card/order-card",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}
