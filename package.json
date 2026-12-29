@@ -1,0 +1,14 @@
+{
+  "name": "campus-errand-backend",
+  "version": "1.0.0",
+  "description": "校园跑腿小程序后端 REST API（Node.js 原生 HTTP + 内置 SQLite）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}
