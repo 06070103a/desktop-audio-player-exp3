@@ -33,7 +33,7 @@
 
 <div class="grid" id="kpis"></div>
 
-<div class="card">
+<div class="card" id="sec-er">
   <h2>一、E-R 图（实体与关系）</h2>
   <svg viewBox="0 0 980 300" width="100%" style="max-width:980px">
     <defs><marker id="arw" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs>
@@ -62,7 +62,7 @@
     <text x="850" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">接单记录 take_records</text>
     <line x1="752" y1="78" x2="948" y2="78" stroke="#cbd5e1"/>
     <text x="756" y="102" font-size="12.5">PK  id INTEGER</text>
-    <text x="756" y="126" font-size="12.5">FK/UQ order_id → orders.id</text>
+    <text x="756" y="126" font-size="12.5">FK  order_id → orders.id</text>
     <text x="756" y="150" font-size="12.5">FK  taker_id → user.id</text>
     <text x="756" y="174" font-size="12.5">    taken_at / finished_at / released_at</text>
 
@@ -78,7 +78,7 @@
     <text x="756" y="258" font-size="11.5">uploads(file_id, owner_id, ...)</text>
     <text x="756" y="276" font-size="11.5">notifications(user_id, order_id, event)</text>
   </svg>
-  <div class="note">关系落地：一对多在「多」的一方建外键（orders.publisher_id、take_records.taker_id）；一条订单最多一条有效接单记录在 take_records.order_id 上建唯一约束。</div>
+  <div class="note">关系落地：一对多在「多」的一方建外键（orders.publisher_id、take_records.taker_id）；一条订单最多一条活跃接单记录由部分唯一索引 idx_take_records_active 保证，释放后可保留历史并重新接单。</div>
 </div>
 
 <div class="two">
@@ -114,7 +114,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card" id="sec-docs">
   <h2>四、接口文档（方法 / 路径 / 权限 / 说明）</h2>
   <table id="docs"><thead><tr><th style="width:80px">方法</th><th style="width:230px">路径</th><th style="width:100px">鉴权</th><th>说明</th></tr></thead><tbody></tbody></table>
 </div>
@@ -124,21 +124,29 @@
   <table id="dbtable"><thead><tr><th style="width:120px">数据表</th><th>当前记录（实时）</th></tr></thead><tbody></tbody></table>
 </div>
 
-<div class="card">
-  <h2>六、接口测试用例执行结果（T01–T12）</h2>
+<div class="card" id="sec-tests">
+  <h2>六、接口测试用例执行结果（T01–T17）</h2>
   <table id="tests"><thead><tr><th style="width:60px">编号</th><th style="width:260px">场景</th><th style="width:120px">预期</th><th style="width:120px">实际</th><th>结果</th></tr></thead><tbody></tbody></table>
   <div class="note" id="testmeta"></div>
+</div>
+
+<div class="card">
+  <h2>七、服务实时请求日志（最近 30 条）</h2>
+  <pre id="logs" style="max-height:260px">正在读取 /api/logs ...</pre>
+  <div class="note">由运行中的 server.js 实时记录：时间、HTTP 方法、路径、状态码与耗时。</div>
 </div>
 
 <script>
 const $ = (s) => document.querySelector(s);
 async function load() {
-  const [health, docs, dbp, tests] = await Promise.all([
+  const [health, docs, dbp, tests, logs] = await Promise.all([
     fetch('/api/health').then(r=>r.json()),
     fetch('/api/docs').then(r=>r.json()),
     fetch('/api/db-preview').then(r=>r.json()),
     fetch('/api/test-results').then(r=>r.json()),
+    fetch('/api/logs').then(r=>r.json()),
   ]);
+  $('#logs').textContent = (logs.data || []).join('\n');
   $('#health').textContent = JSON.stringify(health.data, null, 2);
   const c = dbp.data.counts;
   $('#kpis').innerHTML = [
@@ -160,7 +168,14 @@ async function load() {
     `<tr><td>${t.id}</td><td>${t.name}</td><td>${t.expected}</td><td>${t.actual}</td><td class="${t.pass?'ok':'bad'}">${t.pass?'通过':'失败'}</td></tr>`).join('');
   $('#testmeta').textContent = cases.length ? `执行时间：${tests.data.ranAt} · 共 ${cases.length} 项，通过 ${cases.filter(t=>t.pass).length} 项` : '尚未执行 tests/api.test.mjs';
 }
-load().catch(e => { $('#health').textContent = '加载失败: ' + e.message; });
+load().then(() => {
+  const y = new URLSearchParams(location.search).get('y');
+  if (y !== null && Number.isFinite(Number(y))) window.scrollTo(0, Number(y));
+  else if (location.hash) {
+    const el = document.querySelector(location.hash);
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 16);
+  }
+}).catch(e => { $('#health').textContent = '加载失败: ' + e.message; });
 </script>
 </body>
 </html>

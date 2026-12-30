@@ -10,6 +10,7 @@ const { ok, fail, send } = require('./utils/response');
 
 const db = initDb(config.dbPath);
 const hits = new Map();
+const requestLogs = [];
 
 function rateLimit(ip) {
   const now = Date.now();
@@ -48,7 +49,10 @@ const STATIC_MIME = {
 
 function serveStatic(res, filePath) {
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return false;
-  res.writeHead(200, { 'Content-Type': STATIC_MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream' });
+  res.writeHead(200, {
+    'Content-Type': STATIC_MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
+    'Cache-Control': 'no-store',
+  });
   fs.createReadStream(filePath).pipe(res);
   return true;
 }
@@ -59,7 +63,10 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
   const ip = req.socket.remoteAddress || 'unknown';
   const statusOf = (code) => {
-    console.log(`[${new Date().toLocaleTimeString('zh-CN', { hour12: false })}] ${req.method.padEnd(6)} ${pathname.padEnd(28)} ${code} ${Date.now() - started}ms`);
+    const line = `[${new Date().toLocaleTimeString('zh-CN', { hour12: false })}] ${req.method.padEnd(6)} ${pathname.padEnd(28)} ${code} ${Date.now() - started}ms`;
+    console.log(line);
+    requestLogs.push(line);
+    if (requestLogs.length > 40) requestLogs.shift();
   };
   try {
     if (!rateLimit(ip)) {
@@ -99,6 +106,10 @@ const server = http.createServer(async (req, res) => {
           uploads: db.prepare('SELECT COUNT(*) AS n FROM uploads').get().n,
         },
       });
+    }
+    if (pathname === '/api/logs') {
+      statusOf(200);
+      return ok(res, requestLogs.slice(-30));
     }
     if (pathname === '/api/test-results') {
       statusOf(200);
