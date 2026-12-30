@@ -1,0 +1,2 @@
+# 克隆目录协作提交
+用于验证 clone → commit → push → pull 闭环。
