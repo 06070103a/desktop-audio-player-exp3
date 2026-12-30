@@ -1,0 +1,146 @@
+{
+  "total": 14,
+  "pass": 14,
+  "results": [
+    {
+      "name": "T01 健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "expect": 200,
+      "actual": 200,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"status\":\"ok\",\"db\":\"connected\",\"engine\":\"SQLite (JDBC)\",\"users\":4,\"time\":\"2026-12-30 22:29:36\"},\"message\":\"ok\"}"
+    },
+    {
+      "name": "T02 CORS 预检",
+      "method": "OPTIONS",
+      "path": "/api/affairs",
+      "expect": 204,
+      "actual": 204,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": ""
+    },
+    {
+      "name": "T03 会话身份切换",
+      "method": "POST",
+      "path": "/api/session",
+      "expect": 200,
+      "actual": 200,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"id\":3,\"username\":\"study\",\"name\":\"王学习\",\"role\":\"学习委员\"},\"message\":\"ok\"}"
+    },
+    {
+      "name": "T04 事务列表",
+      "method": "GET",
+      "path": "/api/affairs",
+      "expect": 200,
+      "actual": 200,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":[{\"id\":5,\"title\":\"图书馆自习室预约\",\"description\":\"期末考试周集体预约二楼研讨室，名额 20 人。\",\"type\":\"通知\",\"publisherId\":3,\"publisher\":\"王学习\",\"status\":\"进行中\",\"createdAt\":\"2026-12-30 22:29:35\",\"updatedAt\":\"2026-12-30 22:29:35\"},{\"id\""
+    },
+    {
+      "name": "T05 空标题校验",
+      "method": "POST",
+      "path": "/api/affairs",
+      "expect": 400,
+      "actual": 400,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":400,\"message\":\"标题不能为空\",\"data\":{}}"
+    },
+    {
+      "name": "T06 非法类型校验",
+      "method": "POST",
+      "path": "/api/affairs",
+      "expect": 400,
+      "actual": 400,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":400,\"message\":\"类型必须为：活动报名 / 通知 / 值日安排 / 请假\",\"data\":{}}"
+    },
+    {
+      "name": "T07 新增事务",
+      "method": "POST",
+      "path": "/api/affairs",
+      "expect": 201,
+      "actual": 201,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"id\":6,\"title\":\"期末复习互助小组\",\"description\":\"每周三晚自习组队复习\",\"type\":\"活动报名\",\"publisherId\":3,\"publisher\":\"王学习\",\"status\":\"待处理\",\"createdAt\":\"2026-12-30 22:29:36\",\"updatedAt\":\"2026-12-30 22:29:36\"},\"message\":\"ok\"}"
+    },
+    {
+      "name": "T08 单条查询",
+      "method": "GET",
+      "path": "/api/affairs/6",
+      "expect": 200,
+      "actual": 200,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"id\":6,\"title\":\"期末复习互助小组\",\"description\":\"每周三晚自习组队复习\",\"type\":\"活动报名\",\"publisherId\":3,\"publisher\":\"王学习\",\"status\":\"待处理\",\"createdAt\":\"2026-12-30 22:29:36\",\"updatedAt\":\"2026-12-30 22:29:36\",\"comments\":[]},\"me"
+    },
+    {
+      "name": "T09 修改事务",
+      "method": "PUT",
+      "path": "/api/affairs/6",
+      "expect": 200,
+      "actual": 200,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"id\":6,\"title\":\"期末复习互助小组（已确认）\",\"description\":\"每周三晚自习，图书馆三楼\",\"type\":\"活动报名\",\"publisherId\":3,\"publisher\":\"王学习\",\"status\":\"进行中\",\"createdAt\":\"2026-12-30 22:29:36\",\"updatedAt\":\"2026-12-30 22:29:36\"},\"message\":"
+    },
+    {
+      "name": "T10 发表评论",
+      "method": "POST",
+      "path": "/api/affairs/6/comments",
+      "expect": 201,
+      "actual": 201,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"id\":1,\"affairId\":6,\"author\":\"王学习\",\"content\":\"我报名参加了\",\"createdAt\":\"2026-12-30 22:29:36\"},\"message\":\"ok\"}"
+    },
+    {
+      "name": "T11 删除事务",
+      "method": "DELETE",
+      "path": "/api/affairs/6",
+      "expect": 204,
+      "actual": 204,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": ""
+    },
+    {
+      "name": "T12 删除后查询",
+      "method": "GET",
+      "path": "/api/affairs/6",
+      "expect": 404,
+      "actual": 404,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":404,\"message\":\"事务不存在，id=6\",\"data\":{}}"
+    },
+    {
+      "name": "T13 非法 id",
+      "method": "GET",
+      "path": "/api/affairs/abc",
+      "expect": 400,
+      "actual": 400,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":400,\"message\":\"非法事务 id\",\"data\":{}}"
+    },
+    {
+      "name": "T14 元数据取证",
+      "method": "GET",
+      "path": "/api/meta",
+      "expect": 200,
+      "actual": 200,
+      "ok": true,
+      "cors": "http://127.0.0.1:5173",
+      "body": "{\"code\":0,\"data\":{\"schema\":\"CREATE TABLE IF NOT EXISTS users (\\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\\n  username TEXT NOT NULL UNIQUE,\\n  name TEXT NOT NULL,\\n  role TEXT NOT NULL CHECK(role IN ('班长','生活委员','学习委员','普通"
+    }
+  ]
+}

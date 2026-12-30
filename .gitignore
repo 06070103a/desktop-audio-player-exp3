@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+*.db
+*.db-wal
+*.db-shm
+.mvn/wrapper/maven-wrapper.jar
